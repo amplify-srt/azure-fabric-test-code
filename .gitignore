@@ -1,0 +1,41 @@
+# .gitignore
+# Environment variables and secrets
+.env
+# Ignore any .env files that may contain sensitive information such as API keys, database credentials, etc.
+app.py
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Streamlit
+.streamlit/
+
+# Logs
+*.log
+logs/
+
+# Database
+*.db
+*.sqlite

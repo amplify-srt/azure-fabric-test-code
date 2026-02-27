@@ -1,0 +1,302 @@
+schema_nm,table_nm,obj_typ,ord_pos,keys,column_nm,data_typ,nullable,description
+dbo,dim_account,DIM,1,,account_sk,varchar(8000),YES,Surrogate key used internally to uniquely identify an account record
+dbo,dim_account,DIM,2,,account_id,varchar(8000),YES,Natural business identifier for the account used across upstream applications
+dbo,dim_account,DIM,3,,accountnumber,varchar(8000),YES,Masked account number used for reporting and privacy compliance
+dbo,dim_account,DIM,4,,accountname,varchar(8000),YES,Account holder name or account display name
+dbo,dim_account,DIM,5,,perfmtd,real,YES,Performance month-to-date percentage return
+dbo,dim_account,DIM,6,,gainmtd,real,YES,Gain month-to-date monetary gain/loss value
+dbo,dim_account,DIM,7,,perfqtd,real,YES,Performance quarter-to-date percentage return
+dbo,dim_account,DIM,8,,gainqtd,real,YES,Gain quarter-to-date monetary value
+dbo,dim_account,DIM,9,,perfytd,real,YES,Performance year-to-date percentage return
+dbo,dim_account,DIM,10,,gainytd,real,YES,Gain year-to-date monetary value
+dbo,dim_account,DIM,11,,household_id,varchar(8000),YES,Foreign key linking account to corresponding household record
+dbo,dim_account,DIM,12,,advisor_id,varchar(8000),YES,Foreign key aligning account under assigned financial advisor
+dbo,dim_account,DIM,13,,riskscore,real,YES,Risk score evaluation of account based on portfolio characteristics
+dbo,dim_account,DIM,14,,annreturn,real,YES,Annualized return value for the account
+dbo,dim_account,DIM,15,,balance,float,YES,Total assets under management for the account
+dbo,dim_account,DIM,16,,supervisedemv,float,YES,Amount of assets categorized as supervised or advisory-based
+dbo,dim_account,DIM,17,,unsupervisedemv,float,YES,Amount of assets categorized as non-advisory / execution-only
+dbo,dim_account,DIM,18,,stddev,real,YES,Standard deviation measure of portfolio volatility
+dbo,dim_account,DIM,19,,monthkey,int,YES,Snapshot month key in YYYYMM format used for time-based reporting
+dbo,dim_advisor,DIM,1,,advisor_sk,varchar(8000),YES,Surrogate key used internally to uniquely identify an advisor record
+dbo,dim_advisor,DIM,2,,advisor_id,varchar(8000),YES,Natural/business identifier for the advisor coming from source systems
+dbo,dim_advisor,DIM,3,,org_id,varchar(8000),YES,Foreign key referencing the organization/firm the advisor belongs to
+dbo,dim_advisor,DIM,4,,firstname,varchar(8000),YES,Advisor’s first name
+dbo,dim_advisor,DIM,5,,lastname,varchar(8000),YES,Advisor’s last name (may include professional designations)
+dbo,dim_advisor,DIM,6,,state,varchar(8000),YES,Advisor’s primary state of registration or location
+dbo,dim_advisor,DIM,7,,monthkey,int,YES,Snapshot month key (YYYYMM) for which advisor attributes are recorded
+dbo,dim_advisor,DIM,8,,rep_code,varchar(8000),YES,Representative code used in distribution/compensation systems
+dbo,dim_contact,DIM,1,,contact_sk,varchar(8000),YES,Surrogate key uniquely identifying a contact record
+dbo,dim_contact,DIM,2,,contact_id,varchar(8000),YES,Business identifier for the contact/person from source system
+dbo,dim_contact,DIM,3,,household_id,varchar(8000),YES,Foreign key linking contact to a household in dim_household
+dbo,dim_contact,DIM,4,,householdorder,int,YES,"Indicates the order/position of the contact within the household (e.g., primary vs secondary)"
+dbo,dim_contact,DIM,5,,salutation,varchar(8000),YES,"Contact salutation or title (Mr., Ms., Dr., etc.)"
+dbo,dim_contact,DIM,6,,firstname,varchar(8000),YES,Contact first name
+dbo,dim_contact,DIM,7,,middlename,varchar(8000),YES,Contact middle name or initial
+dbo,dim_contact,DIM,8,,lastname,varchar(8000),YES,Contact last name
+dbo,dim_contact,DIM,9,,suffix,varchar(8000),YES,"Name suffix (Jr., Sr., III, etc.)"
+dbo,dim_contact,DIM,10,,dateofbirth,datetime2,YES,Date of birth of the contact
+dbo,dim_contact,DIM,11,,gender,varchar(8000),YES,Gender of the contact
+dbo,dim_contact,DIM,12,,maritalstatus,varchar(8000),YES,"Marital status (Single, Married, etc.)"
+dbo,dim_contact,DIM,13,,risktolerancescore,real,YES,"Risk tolerance score assigned to the contact (e.g., based on questionnaire)"
+dbo,dim_contact,DIM,14,,monthkey,int,YES,Snapshot month key (YYYYMM) for the contact attributes
+dbo,dim_household,DIM,1,,household_sk,varchar(8000),YES,Surrogate key uniquely identifying a household record
+dbo,dim_household,DIM,2,,household_id,varchar(8000),YES,Business identifier for the household from source system
+dbo,dim_household,DIM,3,,org_id,varchar(8000),YES,Organization/firm identifier associated with the household
+dbo,dim_household,DIM,4,,household_name,varchar(8000),YES,"Descriptive name of the household (e.g., “Smith, John & Mary”)"
+dbo,dim_household,DIM,5,,advisor_id,varchar(8000),YES,Advisor responsible for the household relationship
+dbo,dim_household,DIM,6,,supervisedaum,float,YES,Supervised assets under management for the household
+dbo,dim_household,DIM,7,,networth,float,YES,Estimated total net worth of the household
+dbo,dim_household,DIM,8,,monthkey,int,YES,Snapshot month key (YYYYMM) for household metrics
+dbo,dim_household,DIM,9,,primary_contact_Id,int,YES,Identifier of the primary contact within the household
+dbo,dim_household,DIM,10,,age_range,varchar(8000),YES,"Age band of the primary household member (e.g., “50–59”, “70+”)"
+dbo,dim_household,DIM,11,,risktolerancescore,real,YES,Overall risk tolerance score for the household
+dbo,dim_household,DIM,12,,riskscore,real,YES,Investment risk score based on portfolio characteristics
+dbo,dim_organization,DIM,1,,org_sk,varchar(8000),YES,Surrogate key uniquely identifying an organization/firm
+dbo,dim_organization,DIM,2,,org_id,varchar(8000),YES,Business identifier of the organization/firm
+dbo,dim_organization,DIM,3,,platformid,int,YES,Identifier for the platform or channel through which the organization is serviced
+dbo,dim_organization,DIM,4,,org_name,varchar(8000),YES,Full legal name of the organization
+dbo,dim_organization,DIM,5,,shortname,varchar(8000),YES,Short name or abbreviation used in reports and dashboards
+dbo,dim_organization,DIM,6,,ismoneymgr,bit,YES,Flag indicating if the firm acts as a money manager
+dbo,dim_organization,DIM,7,,isria,bit,YES,Flag indicating if the organization is registered as an RIA (Registered Investment Adviser)
+dbo,dim_organization,DIM,8,,isenterprise,bit,YES,Flag indicating if the firm is categorized as an enterprise-level client
+dbo,dim_organization,DIM,9,,monthkey,int,YES,Snapshot month key (YYYYMM) for organization attributes
+dbo,dim_region,DIM,1,,region_id,varchar(8000),YES,"Code representing the geographic region (e.g., NE, MW)"
+dbo,dim_region,DIM,2,,name,varchar(8000),YES,"Name of the region (e.g., Northeast, Midwest, Southeast)"
+dbo,dim_region,DIM,3,,state,varchar(8000),YES,"State associated with the region row (e.g., “New York”, “Texas”)"
+dbo,dim_strategy,DIM,1,,strategy_sk,varchar(8000),YES,Surrogate key uniquely identifying an investment strategy
+dbo,dim_strategy,DIM,2,,Strategy_ID,varchar(8000),YES,Business identifier for the strategy in source systems
+dbo,dim_strategy,DIM,3,,Strategy_Type,varchar(8000),YES,"High-level type/category of the strategy (e.g., SMA, UMA)"
+dbo,dim_strategy,DIM,4,,Symbol_ID,varchar(8000),YES,Symbol identifier associated with the strategy/product
+dbo,dim_strategy,DIM,5,,Strategy_Name,varchar(8000),YES,Descriptive name of the investment strategy
+dbo,dim_strategy,DIM,6,,Symbol_Type,varchar(8000),YES,"Type of security symbol (e.g., “Mutual Fund”, “ETF”, “SMA”)"
+dbo,dim_strategy,DIM,7,,Symbol_Name,varchar(8000),YES,Underlying symbol name associated with the strategy
+dbo,dim_strategy,DIM,8,,monthkey,int,YES,Snapshot month key (YYYYMM) for strategy attributes
+dbo,dim_testcase_master,DIM,1,,TestCaseID,int,YES,Unique identifier for the test case definition
+dbo,dim_testcase_master,DIM,2,,Category,varchar(8000),YES,"Broad test category (e.g., AUM, Advisor, Household, SMA)"
+dbo,dim_testcase_master,DIM,3,,TestScenario,varchar(8000),YES,Short description of what the test is validating
+dbo,dim_testcase_master,DIM,4,,TestDescription,varchar(8000),YES,Detailed explanation of the validation rule or acceptance criteria
+dbo,dim_testcase_master,DIM,5,,SourceLakehouse,varchar(8000),YES,Name of the source lakehouse used as input for the test
+dbo,dim_testcase_master,DIM,6,,SourceTables,varchar(8000),YES,Source tables involved in the test scenario
+dbo,dim_testcase_master,DIM,7,,TargetLakehouse,varchar(8000),YES,Destination lakehouse being validated
+dbo,dim_testcase_master,DIM,8,,TargetTables,varchar(8000),YES,Target tables whose data is checked by this test
+dbo,dim_testcase_master,DIM,9,,FunctionName,varchar(8000),YES,Name of the function or stored procedure implementing the test logic
+dbo,dq_failed_row_unmapped_assets,TBL,1,,source_table,varchar(8000),YES,Fully qualified name of the source table where the failure occurred
+dbo,dq_failed_row_unmapped_assets,TBL,2,,reason,varchar(8000),YES,"Description of why the row failed mapping (e.g., “No DataAssetName found in join”)"
+dbo,fact_account_performance,FACT,1,,account_sk,varchar(8000),YES,"Surrogate key of the account, foreign key to dim_account.account_sk"
+dbo,fact_account_performance,FACT,2,,account_id,varchar(8000),YES,Business identifier of the account at source
+dbo,fact_account_performance,FACT,3,,account_number,varchar(8000),YES,Masked/hashed account number used for reporting
+dbo,fact_account_performance,FACT,4,,account_name,varchar(8000),YES,Display name / holder name of the account
+dbo,fact_account_performance,FACT,5,,balance,float,YES,Ending market value or total assets under management for the account
+dbo,fact_account_performance,FACT,6,,perfmtd,real,YES,Performance month-to-date (return %) for the account
+dbo,fact_account_performance,FACT,7,,gainmtd,real,YES,Monetary gain/loss month-to-date for the account
+dbo,fact_account_performance,FACT,8,,perfqtd,real,YES,Performance quarter-to-date (return %)
+dbo,fact_account_performance,FACT,9,,gainqtd,real,YES,Monetary gain/loss quarter-to-date
+dbo,fact_account_performance,FACT,10,,perfytd,real,YES,Performance year-to-date (return %)
+dbo,fact_account_performance,FACT,11,,gainytd,real,YES,Monetary gain/loss year-to-date
+dbo,fact_account_performance,FACT,12,,istrading,bit,YES,Flag indicating whether the account is an active trading account
+dbo,fact_account_performance,FACT,13,,avgperiodreturn,real,YES,Average return over the full observation period
+dbo,fact_account_performance,FACT,14,,avgdownperiodreturn,real,YES,Average return during down periods (negative market moves)
+dbo,fact_account_performance,FACT,15,,avgupperiodreturn,real,YES,Average return during up periods (positive market moves)
+dbo,fact_account_performance,FACT,16,,sharperatio,real,YES,Sharpe ratio of the account (risk-adjusted performance metric)
+dbo,fact_account_performance,FACT,17,,sortinoratio,real,YES,Sortino ratio (downside-risk-adjusted performance metric)
+dbo,fact_account_performance,FACT,18,,upcaptureratio,real,YES,Up-capture ratio: performance in up markets vs benchmark
+dbo,fact_account_performance,FACT,19,,downcaptureratio,real,YES,Down-capture ratio: performance in down markets vs benchmark
+dbo,fact_account_performance,FACT,20,,household_id,varchar(8000),YES,Foreign key to dim_household.household_id linking performance to household
+dbo,fact_account_performance,FACT,21,,advisor_id,varchar(8000),YES,Foreign key to dim_advisor.advisor_id for the responsible advisor
+dbo,fact_account_performance,FACT,22,,org_id,varchar(8000),YES,Foreign key to dim_organization.org_id representing the firm
+dbo,fact_account_performance,FACT,23,,riskscore,real,YES,Risk score of the account used for suitability / profiling
+dbo,fact_account_performance,FACT,24,,annreturn,real,YES,Annualized return for the account over the analysis period
+dbo,fact_account_performance,FACT,25,,supervisedemv,float,YES,Portion of assets classified as supervised / advisory AUM
+dbo,fact_account_performance,FACT,26,,unsupervisedemv,float,YES,Portion of assets classified as non-advisory / brokerage AUM
+dbo,fact_account_performance,FACT,27,,stddev,real,YES,Standard deviation of account returns (volatility measure)
+dbo,fact_account_performance,FACT,28,,monthkey,int,YES,Time key in YYYYMM format representing the snapshot month
+dbo,fact_account_performance,FACT,29,,rep_code,varchar(8000),YES,Representative / salesperson code associated with the account
+dbo,fact_benchmark_allocation,FACT,1,,age_range,varchar(8000),YES,"Investor age band (e.g., Under 30, 30–39, 40–49). Used to segment benchmark allocations by life-stage."
+dbo,fact_benchmark_allocation,FACT,2,,asset_class,varchar(8000),YES,"High-level asset class (e.g., Equities, Mutual Funds, ETFs, Fixed Income, Currencies)."
+dbo,fact_benchmark_allocation,FACT,3,,benchmark_alloc,float,YES,"Target percentage allocation of the portfolio for the given age_range and asset_class (e.g., 55 = 55% of total portfolio)."
+dbo,fact_contact_asset_allocation,FACT,1,,asset_class,varchar(8000),YES,Asset class in which the contact’s assets are invested.
+dbo,fact_contact_asset_allocation,FACT,2,,asset_value,float,YES,Total market value of the contact’s holdings in this asset class.
+dbo,fact_contact_asset_allocation,FACT,3,,household_id,varchar(8000),YES,Identifier of the household the contact belongs to.
+dbo,fact_contact_asset_allocation,FACT,4,,contact_id,int,YES,Identifier of the contact / investor within the household.
+dbo,fact_contact_asset_allocation,FACT,5,,age_range,varchar(8000),YES,Age band of the contact used for suitability and benchmark comparison.
+dbo,fact_contact_asset_allocation,FACT,6,,percentage_alloc,float,YES,Percentage of the contact’s total investable assets allocated to this asset class.
+dbo,fact_contact_asset_allocation,FACT,7,,allocation_drift,float,YES,Difference between actual allocation and target benchmark allocation.
+dbo,fact_contact_asset_allocation,FACT,8,,riskmisalignment,varchar(8000),YES,Qualitative flag showing if the allocation is aligned/misaligned with risk profile.
+dbo,fact_contact_asset_allocation,FACT,9,,monthkey,int,YES,YYYYMM reporting period for the allocation snapshot.
+dbo,fact_contact_asset_allocation,FACT,10,,advisor_id,varchar(8000),YES,Advisor responsible for the contact relationship.
+dbo,fact_contact_asset_allocation,FACT,11,,org_id,varchar(8000),YES,Advisory organization / firm associated with the relationship.
+dbo,fact_dq_failed_rows,FACT,1,,_purviewDQRuleId,varchar(8000),YES,Unique identifier of the data quality rule in Microsoft Purview.
+dbo,fact_dq_failed_rows,FACT,2,,_purviewDQRuleName,varchar(8000),YES,Human?readable name of the data quality rule.
+dbo,fact_dq_failed_rows,FACT,3,,_purviewDQRuleType,varchar(8000),YES,"Category/type of the rule (e.g., Completeness, Validity)."
+dbo,fact_dq_failed_rows,FACT,4,,_purviewDQRunId,varchar(8000),YES,Identifier of the specific DQ execution run in Purview.
+dbo,fact_dq_failed_rows,FACT,5,,_purviewDQRunSubmitTimestamp,varchar(8000),YES,Timestamp when the DQ run was submitted.
+dbo,fact_dq_failed_rows,FACT,6,,_purviewDQRunDate,varchar(8000),YES,Business date on which the DQ run executed.
+dbo,fact_dq_failed_rows,FACT,7,,_purviewDQGovernanceDomainId,varchar(8000),YES,Identifier of the governance domain associated with the rule.
+dbo,fact_dq_failed_rows,FACT,8,,_purviewDQDataProductId,varchar(8000),YES,Identifier of the data product where the failure occurred.
+dbo,fact_dq_failed_rows,FACT,9,,_purviewDQDataAssetId,varchar(8000),YES,Identifier of the specific data asset/table impacted by the DQ failure.
+dbo,fact_dq_failed_rows,FACT,10,,record_key,varchar(8000),YES,Business key of the record that failed the DQ rule.
+dbo,fact_dq_failed_rows,FACT,11,,DataAssetName,varchar(8000),YES,"Name of the data asset (e.g., trading_smastrategy) where the failed record resides."
+dbo,fact_dq_failed_rows,FACT,12,,source_table,varchar(8000),YES,Underlying source table identifier/path for the failed record.
+dbo,fact_gold_advisor_household_sma_summary,FACT,1,,advisor_id,varchar(8000),YES,Unique identifier of the financial advisor associated with the household. Used for joining with advisor dimension tables.
+dbo,fact_gold_advisor_household_sma_summary,FACT,2,,advisor_first_name,varchar(8000),YES,Advisor’s first name. Used for reporting and visualization.
+dbo,fact_gold_advisor_household_sma_summary,FACT,3,,advisor_last_name,varchar(8000),YES,Advisor’s last name.
+dbo,fact_gold_advisor_household_sma_summary,FACT,4,,household_id,varchar(8000),YES,Unique identifier of the household (client or family unit).
+dbo,fact_gold_advisor_household_sma_summary,FACT,5,,household_name,varchar(8000),YES,Name of the household for display/reporting.
+dbo,fact_gold_advisor_household_sma_summary,FACT,6,,household_ann_return,real,YES,Net inflows into SMA accounts for the household in the given period (annualized measure). Represents total contributions to invested accounts.
+dbo,fact_gold_advisor_household_sma_summary,FACT,7,,household_net_worth,float,YES,"Estimated total net worth of the client's household, used in segmentation & prioritization."
+dbo,fact_gold_advisor_household_sma_summary,FACT,8,,household_supervised_aum,float,YES,Percentage of total household assets that are supervised/in managed accounts. Indicates wallet share.
+dbo,fact_gold_advisor_household_sma_summary,FACT,9,,monthkey,int,YES,Period identifier in format YYYYMM
+dbo,fact_gold_advisor_household_sma_summary,FACT,10,,sma_strategies_count,bigint,YES,Count of SMA strategies used by this household for the month. Enables diversification comparison.
+dbo,fact_gold_advisor_household_sma_summary,FACT,11,,total_sma_balance,float,YES,Total SMA assets under management for this household in the month. Represents the primary asset metric.
+dbo,fact_gold_advisor_household_sma_summary,FACT,12,,accounts_with_sma_count,bigint,YES,Number of accounts within the household participating in SMA programs.
+dbo,fact_gold_advisor_household_sma_summary,FACT,13,,avg_sma_sleeve_balance,float,YES,Average sleeve size (total_sma_balance ÷ sma_strategies_count). Indicates product diversification depth.
+dbo,fact_gold_advisor_household_sma_summary,FACT,14,,latest_balance_date,datetime2,YES,Most recent calculated SMA balance snapshot value.
+dbo,fact_gold_advisor_household_sma_summary,FACT,15,,created_at,datetime2,YES,System-generated timestamp when the record was inserted.
+dbo,fact_gold_advisor_household_sma_summary,FACT,16,,data_as_of_date,date,YES,Data refresh snapshot timestamp (when the financial portfolio data was last updated).
+dbo,fact_gold_advisor_household_sma_summary,FACT,17,,rep_code,varchar(8000),YES,Internal representative code associated with the advisor or branch office. Used for access and compliance filtering.
+dbo,fact_gold_advisor_sma_rankings,FACT,1,,advisor_id,varchar(8000),YES,Unique identifier for the financial advisor.
+dbo,fact_gold_advisor_sma_rankings,FACT,2,,advisor_first_name,varchar(8000),YES,First name of the advisor.
+dbo,fact_gold_advisor_sma_rankings,FACT,3,,advisor_last_name,varchar(8000),YES,Last name of the advisor.
+dbo,fact_gold_advisor_sma_rankings,FACT,4,,monthkey,int,YES,Year-Month reporting period key in YYYYMM format.
+dbo,fact_gold_advisor_sma_rankings,FACT,5,,total_sma_strategies,bigint,YES,Total number of SMA strategies managed by this advisor.
+dbo,fact_gold_advisor_sma_rankings,FACT,6,,total_sma_balance_all_households,float,YES,Total balance across SMA accounts for the advisor.
+dbo,fact_gold_advisor_sma_rankings,FACT,7,,households_with_sma_count,bigint,YES,Number of households using SMA products under this advisor.
+dbo,fact_gold_advisor_sma_rankings,FACT,8,,avg_household_ann_return,float,YES,Average SMA sleeve balance per household.
+dbo,fact_gold_advisor_sma_rankings,FACT,9,,total_net_worth_managed,float,YES,Combined net worth across the advisor’s managed households.
+dbo,fact_gold_advisor_sma_rankings,FACT,10,,created_at,datetime2,YES,Date and time when the record was created.
+dbo,fact_gold_advisor_sma_rankings,FACT,11,,data_as_of_date,date,YES,Source system extraction date.
+dbo,fact_gold_advisor_sma_rankings,FACT,12,,sma_strategies_rank,int,YES,Count of distinct strategies used.
+dbo,fact_gold_advisor_sma_rankings,FACT,13,,sma_balance_rank,int,YES,Ranking of advisors based on SMA balance.
+dbo,fact_gold_advisor_sma_rankings,FACT,14,,household_count_rank,int,YES,Ranking based on number of households.
+dbo,fact_gold_advisor_sma_rankings,FACT,15,,avg_return_rank,int,YES,Ranking based on average return.
+dbo,fact_gold_household_sma_current_positions,FACT,1,,household_id,varchar(8000),YES,Unique household identification number.
+dbo,fact_gold_household_sma_current_positions,FACT,2,,household_name,varchar(8000),YES,Household/Client name.
+dbo,fact_gold_household_sma_current_positions,FACT,3,,servicing_advisor_id,int,YES,Advisor assigned to the household.
+dbo,fact_gold_household_sma_current_positions,FACT,4,,household_ann_return,real,YES,Annualized return % for the household.
+dbo,fact_gold_household_sma_current_positions,FACT,5,,household_net_worth,float,YES,Total estimated net worth of the household.
+dbo,fact_gold_household_sma_current_positions,FACT,6,,household_supervised_aum,float,YES,Balance supervised by the advisor.
+dbo,fact_gold_household_sma_current_positions,FACT,7,,monthkey,int,YES,Monthly reporting period key (YYYYMM).
+dbo,fact_gold_household_sma_current_positions,FACT,8,,current_sma_strategies_held,bigint,YES,Number of SMA strategies currently active.
+dbo,fact_gold_household_sma_current_positions,FACT,9,,current_total_sma_balance,float,YES,Total SMA sleeve balance for the household.
+dbo,fact_gold_household_sma_current_positions,FACT,10,,avg_sma_strategy_balance,float,YES,Average sleeve balance per strategy.
+dbo,fact_gold_household_sma_current_positions,FACT,11,,latest_position_date,datetime2,YES,JSON-style list of strategy IDs and balances.
+dbo,fact_gold_household_sma_current_positions,FACT,12,,created_at,datetime2,YES,Most recent valuation date.
+dbo,fact_sleeve_performance,FACT,1,,sleeve_sk,varchar(8000),YES,Data load execution timestamp.
+dbo,fact_sleeve_performance,FACT,2,,sleeve_id,varchar(8000),YES,Business identifier of the SMA sleeve (often the vendor / platform ID).
+dbo,fact_sleeve_performance,FACT,3,,name,varchar(8000),YES,"Human-readable name of the sleeve (e.g., strategy name + sleeve label)."
+dbo,fact_sleeve_performance,FACT,4,,account_id,varchar(8000),YES,Identifier of the brokerage / advisory account that contains this sleeve.
+dbo,fact_sleeve_performance,FACT,5,,strategy_id,varchar(8000),YES,Identifier of the SMA strategy / model the sleeve is tracking.
+dbo,fact_sleeve_performance,FACT,6,,household_id,varchar(8000),YES,Household owning the account that this sleeve belongs to.
+dbo,fact_sleeve_performance,FACT,7,,advisor_id,varchar(8000),YES,Advisor responsible for the account / sleeve.
+dbo,fact_sleeve_performance,FACT,8,,org_id,varchar(8000),YES,Organization / office / branch identifier to which the advisor or account belongs.
+dbo,fact_sleeve_performance,FACT,9,,balance,float,YES,Ending market value of the sleeve for the month (usually in base currency).
+dbo,fact_sleeve_performance,FACT,10,,sleeveweight,real,YES,"Proportion of the account’s total value represented by this sleeve (e.g., 0.25 = 25%)."
+dbo,fact_sleeve_performance,FACT,11,,perfmtd,real,YES,"Month-to-date performance of the sleeve (return %, not dollars)."
+dbo,fact_sleeve_performance,FACT,12,,gainmtd,real,YES,Month-to-date gain in currency terms (P&L for the month).
+dbo,fact_sleeve_performance,FACT,13,,perfqtd,real,YES,Quarter-to-date performance (return %).
+dbo,fact_sleeve_performance,FACT,14,,gainqtd,real,YES,Quarter-to-date gain in currency terms.
+dbo,fact_sleeve_performance,FACT,15,,perfytd,real,YES,Year-to-date performance (return %).
+dbo,fact_sleeve_performance,FACT,16,,gainytd,real,YES,Year-to-date gain in currency terms.
+dbo,fact_sleeve_performance,FACT,17,,monthkey,int,YES,"Year–month key for the performance period (e.g., 202511)."
+dbo,fact_sleeve_performance,FACT,18,,rep_code,varchar(8000),YES,Internal sales rep / advisor / producer code tied to the sleeve’s owner.
+dbo,fact_sma_performance,FACT,1,,Strategy_ID,varchar(8000),YES,Unique numeric identifier assigned to an SMA investment strategy.
+dbo,fact_sma_performance,FACT,2,,Symbol_ID,varchar(8000),YES,Unique ticker-style symbol representing the SMA strategy.
+dbo,fact_sma_performance,FACT,3,,SMA_Strategy_Name,varchar(8000),YES,Internal strategy code linking to SMA strategy master/metadata tables.
+dbo,fact_sma_performance,FACT,4,,Symbol_Type,varchar(8000),YES,"Defines the category of the investment instrument (e.g., SMA, SMAM, ETF, MF)."
+dbo,fact_sma_performance,FACT,5,,Strategy_Name,varchar(8000),YES,Full descriptive name of the SMA investment strategy.
+dbo,fact_sma_performance,FACT,6,,Investment_Sector,varchar(8000),YES,"Grouping label indicating the category or type of investment (e.g., Equities, Fixed Income, Balanced)."
+dbo,fact_sma_performance,FACT,7,,Sharpe_Ratio,float,YES,Risk-adjusted return metric comparing excess return per unit of risk vs. risk-free benchmark.
+dbo,fact_sma_performance,FACT,8,,Sortino_Ratio,float,YES,Risk-adjusted return metric focusing only on downside deviation risk.
+dbo,fact_sma_performance,FACT,9,,Standard_Deviation,float,YES,Statistical measure of volatility of returns for the investment strategy.
+dbo,fact_sma_performance,FACT,10,,Return_1_Year,float,YES,Percentage return for the strategy measured over the past 1-year period.
+dbo,fact_sma_performance,FACT,11,,Return_3_Year,float,YES,Percentage return for the strategy measured over the past 3-year period.
+dbo,fact_sma_performance,FACT,12,,Return_5_Year,float,YES,Percentage return for the strategy measured over the past 5-year period.
+dbo,fact_sma_performance,FACT,13,,Asset_Category,varchar(8000),YES,"Broad asset classification such as Equities, Bonds, ETFs, Mutual Funds."
+dbo,fact_sma_performance,FACT,14,,Asset_Class,varchar(8000),YES,"Detailed class within category such as Large Cap, Mid Cap, Small Cap, Fixed Income."
+dbo,fact_sma_performance,FACT,15,,Risk_Score,real,YES,Numerical risk score assigned to the strategy based on internal scoring methodology.
+dbo,fact_sma_performance,FACT,16,,Risk_Score_Date,datetime2,YES,Date when the risk score was last calculated or updated.
+dbo,fact_sma_performance,FACT,17,,Alpha,float,YES,Contribution to return generated above benchmark expectations (excess return).
+dbo,fact_sma_performance,FACT,18,,Beta,float,YES,Sensitivity of the strategy relative to market movements; measure of market risk.
+dbo,fact_sma_performance,FACT,19,,Performance_Today,float,YES,Performance percentage for the current day.
+dbo,fact_sma_performance,FACT,20,,Performance_MTD,float,YES,Performance percentage for the most recent month.
+dbo,fact_sma_performance,FACT,21,,Performance_YTD,float,YES,Year-to-date performance percentage.
+dbo,fact_sma_performance,FACT,22,,monthkey,int,YES,Time key in format YYYYMM indicating month associated with performance.
+dbo,fact_sma_performance,FACT,23,,org_id,varchar(8000),YES,Organization or business unit identifier submitting or owning the performance record.
+dbo,fact_testcase_detailedrecords,FACT,1,,TestCaseID,bigint,YES,Unique identifier for the test case being evaluated.
+dbo,fact_testcase_detailedrecords,FACT,2,,ExpectedRecord,varchar(8000),YES,Description of the expected record or expected output for comparison.
+dbo,fact_testcase_detailedrecords,FACT,3,,ExpectedValue,float,YES,Numerical expected value associated with the test case outcome.
+dbo,fact_testcase_detailedrecords,FACT,4,,ActualRecord,varchar(8000),YES,Description of the actual record generated during test execution.
+dbo,fact_testcase_detailedrecords,FACT,5,,ActualValue,float,YES,Numerical actual value generated from live system execution.
+dbo,fact_testcase_detailedrecords,FACT,6,,ExecutionTimestamp,datetime2,YES,Timestamp at which the validation test was executed.
+dbo,fact_testcase_executionlog,FACT,1,,ActualValue,varchar(8000),YES,Actual numeric result recorded during execution.
+dbo,fact_testcase_executionlog,FACT,2,,ExecutionTimestamp,datetime2,YES,Time when the execution step was logged.
+dbo,fact_testcase_executionlog,FACT,3,,ExpectedValue,varchar(8000),YES,Expected benchmark value used for comparison.
+dbo,fact_testcase_executionlog,FACT,4,,TestCaseID,bigint,YES,Identifier linking to the detailed test case definition.
+dbo,fact_testcase_executionlog,FACT,5,,TestResult,varchar(8000),YES,PASS / FAIL status indicating if the test met expectation.
+dbo,gold_advisor_household_sma_summary,TBL,1,,advisor_id,int,YES,Unique identifier for the financial advisor.
+dbo,gold_advisor_household_sma_summary,TBL,2,,advisor_first_name,varchar(8000),YES,Advisor’s first name.
+dbo,gold_advisor_household_sma_summary,TBL,3,,advisor_last_name,varchar(8000),YES,Advisor’s last name.
+dbo,gold_advisor_household_sma_summary,TBL,4,,household_id,int,YES,Household or client identifier assigned under the advisor.
+dbo,gold_advisor_household_sma_summary,TBL,5,,household_name,varchar(8000),YES,Customer or household name.
+dbo,gold_advisor_household_sma_summary,TBL,6,,household_ann_return,real,YES,Annual return percentage generated by the household's SMA portfolio.
+dbo,gold_advisor_household_sma_summary,TBL,7,,household_net_worth,float,YES,Total net worth of the household.
+dbo,gold_advisor_household_sma_summary,TBL,8,,household_supervised_aum,float,YES,Assets under supervision for SMA-managed accounts.
+dbo,gold_advisor_household_sma_summary,TBL,9,,year,int,YES,Year of record data.
+dbo,gold_advisor_household_sma_summary,TBL,10,,month,int,YES,Month of record data.
+dbo,gold_advisor_household_sma_summary,TBL,11,,sma_strategies_count,bigint,YES,Number of strategies applied to the household’s SMA accounts.
+dbo,gold_advisor_household_sma_summary,TBL,12,,total_sma_balance,float,YES,Total account balance across all SMA positions.
+dbo,gold_advisor_household_sma_summary,TBL,13,,accounts_with_sma_count,bigint,YES,Count of accounts actively using SMA products.
+dbo,gold_advisor_household_sma_summary,TBL,14,,avg_sma_sleeve_balance,float,YES,Average balance per SMA sleeve within the household.
+dbo,gold_advisor_household_sma_summary,TBL,15,,latest_balance_date,datetime2,YES,Latest balance update timestamp.
+dbo,gold_advisor_household_sma_summary,TBL,16,,created_at,datetime2,YES,Record creation timestamp.
+dbo,gold_advisor_household_sma_summary,TBL,17,,data_as_of_date,date,YES,Reporting snapshot timestamp.
+dbo,gold_advisor_sma_rankings,TBL,1,,advisor_id,varchar(8000),YES,Unique identifier for the advisor.
+dbo,gold_advisor_sma_rankings,TBL,2,,advisor_first_name,varchar(8000),YES,Advisor’s first name.
+dbo,gold_advisor_sma_rankings,TBL,3,,advisor_last_name,varchar(8000),YES,Advisor’s last name.
+dbo,gold_advisor_sma_rankings,TBL,4,,year,int,YES,Calendar year associated with performance and balance metrics (YYYY).
+dbo,gold_advisor_sma_rankings,TBL,5,,month,int,YES,Calendar month in numeric format (1–12).
+dbo,gold_advisor_sma_rankings,TBL,6,,total_sma_strategies,bigint,YES,Count of SMA strategies currently managed by this advisor.
+dbo,gold_advisor_sma_rankings,TBL,7,,total_sma_balance_all_households,float,YES,Total SMA balance (assets under management for SMA sleeves) aggregated across all households tied to this advisor.
+dbo,gold_advisor_sma_rankings,TBL,8,,households_with_sma_count,bigint,YES,Total number of households invested in SMA under this advisor.
+dbo,gold_advisor_sma_rankings,TBL,9,,avg_household_ann_return,float,YES,Average SMA balance per household (total SMA balance / households_with_sma_count).
+dbo,gold_advisor_sma_rankings,TBL,10,,total_net_worth_managed,float,YES,Combined net worth of all households serviced by the advisor.
+dbo,gold_advisor_sma_rankings,TBL,11,,created_at,datetime2,YES,Timestamp representing when the rank record was created.
+dbo,gold_advisor_sma_rankings,TBL,12,,data_as_of_date,date,YES,Date the underlying dataset was extracted from the source system.
+dbo,gold_advisor_sma_rankings,TBL,13,,sma_strategies_rank,int,YES,Advisor ranking based on number of SMA strategies.
+dbo,gold_advisor_sma_rankings,TBL,14,,sma_balance_rank,int,YES,Ranking based on total SMA balance.
+dbo,gold_advisor_sma_rankings,TBL,15,,household_count_rank,int,YES,Ranking based on number of households.
+dbo,gold_advisor_sma_rankings,TBL,16,,avg_return_rank,int,YES,Ranking based on performance return metrics.
+dbo,gold_household_sma_current_positions,TBL,1,,household_id,int,YES,Unique identifier assigned to each household.
+dbo,gold_household_sma_current_positions,TBL,2,,household_name,varchar(8000),YES,Name of the primary registered owner of the household.
+dbo,gold_household_sma_current_positions,TBL,3,,servicing_advisor_id,int,YES,ID of the financial advisor responsible for servicing this household.
+dbo,gold_household_sma_current_positions,TBL,4,,household_ann_return,real,YES,Annualized performance return for the household.
+dbo,gold_household_sma_current_positions,TBL,5,,household_net_worth,float,YES,Total net worth value of the household (all assets combined).
+dbo,gold_household_sma_current_positions,TBL,6,,household_supervised_aum,float,YES,Total balance under supervised investment products (managed by advisor).
+dbo,gold_household_sma_current_positions,TBL,7,,year,int,YES,Calendar year for the reporting snapshot.
+dbo,gold_household_sma_current_positions,TBL,8,,month,int,YES,Calendar month for the reporting snapshot.
+dbo,gold_household_sma_current_positions,TBL,9,,current_sma_strategies_held,bigint,YES,Number of SMA strategies currently active for the household.
+dbo,gold_household_sma_current_positions,TBL,10,,current_total_sma_balance,float,YES,Total balance invested in SMA strategies.
+dbo,gold_household_sma_current_positions,TBL,11,,avg_sma_strategy_balance,float,YES,Average balance invested per SMA strategy for the household.
+dbo,gold_household_sma_current_positions,TBL,12,,latest_position_date,datetime2,YES,Most recent date when the portfolio positions were updated.
+dbo,gold_household_sma_current_positions,TBL,13,,created_at,datetime2,YES,Timestamp when this record was loaded into the lakehouse.
+dbo,gold_uc_dq_rule_results,TBL,1,,domain_id,varchar(8000),YES,Unique identifier of the business domain where the rule is applied
+dbo,gold_uc_dq_rule_results,TBL,2,,domain_name,varchar(8000),YES,Name of the business area or subject domain
+dbo,gold_uc_dq_rule_results,TBL,3,,data_product_id,varchar(8000),YES,Unique identifier of the data product
+dbo,gold_uc_dq_rule_results,TBL,4,,data_product_name,varchar(8000),YES,Name of the data product
+dbo,gold_uc_dq_rule_results,TBL,5,,asset_id,varchar(8000),YES,"Unique ID of the data asset (dataset, table, account)"
+dbo,gold_uc_dq_rule_results,TBL,6,,asset_name,varchar(8000),YES,Name of the data asset being checked
+dbo,gold_uc_dq_rule_results,TBL,7,,rule_id,varchar(8000),YES,Unique rule identifier for applying DQ logic
+dbo,gold_uc_dq_rule_results,TBL,8,,rule_name,varchar(8000),YES,Name of the data quality rule
+dbo,gold_uc_dq_rule_results,TBL,9,,ruletype_id,varchar(8000),YES,Unique identifier for rule type
+dbo,gold_uc_dq_rule_results,TBL,10,,ruletype_name,varchar(8000),YES,Category of rule type
+dbo,gold_uc_dq_rule_results,TBL,11,,dq_score,decimal,YES,DQ score (percentage of data passed validation)
+dbo,gold_uc_dq_rule_results,TBL,12,,rows_passed,int,YES,Number of records passing the rule validation
+dbo,gold_uc_dq_rule_results,TBL,13,,rows_failed,int,YES,Number of failing records
+dbo,gold_uc_dq_rule_results,TBL,14,,rows_checked,int,YES,Total number of records evaluated
+dbo,gold_uc_dq_rule_results,TBL,15,,scan_id,varchar(8000),YES,Unique ID for rule execution scan
+dbo,gold_uc_dq_rule_results,TBL,16,,scan_date,datetime2,YES,Date/time when rule was executed
+dbo,gold_uc_dq_rule_results,TBL,17,,business_sync_date,date,YES,Timestamp when results synced to reporting system
+dbo,gold_uc_dq_rule_results,TBL,18,,threshold,float,YES,Minimum acceptable DQ score required
+dbo,gold_uc_dq_rule_results,TBL,19,,rule_scope,varchar(8000),YES,"Scope where rule is applied (column-level, asset-level, etc.)"
+dbo,gold_uc_dq_rule_results,TBL,20,,column_name,varchar(8000),YES,Name of column tested (if applicable)
